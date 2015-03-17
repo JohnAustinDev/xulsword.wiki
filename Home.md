@@ -1,7 +1,7 @@
 # Compilation instructions for MS-Windows
 
 ## Build requirements
-The following programs need to be in your command path:
+The following programs need to be in the command path:
   * [7-zip](http://www.7-zip.org/download.html) (command line version)
   * [Perl](http://www.activestate.com/activeperl/downloads/)
   * [MSVC8 C++ Compiler](http://www.softpedia.com/get/Programming/Other-Programming-Files/Microsoft-Visual-C-Toolkit.shtml) (the Express Edition works great)
@@ -56,4 +56,39 @@ The audio-code can be chosen three different ways:
 An ogg file should cover an entire Bible chapter. It's perfectly ok if only certain chapters have audio files. It's possible to have multiple chapters recorded in a single audio file, but this is not recommended because users will only be notified of the existence of the first chapter's recording (the audio icon will only appear in the first chapter which is covered by the audio file).
 
 ##Audio file tagging
-Audio files can be exported from xulsword, so it's also a good idea to tag the audio files. But xulsword itself does not require or utilise audio file tags. 
+Audio files can be exported from xulsword, so it's also a good idea to tag the audio files. But xulsword itself does not require or utilise audio file tags.
+
+-----
+
+#PECL extension: phpsword
+The PHP extension brings libxulsword's API into php.
+
+##Compilation and use
+Compile the extension by going to the phpsword directory and running:
+
+    $ phpize
+    $ ./configure
+    $ make
+    $ sudo make install
+
+This will install the extension to your php shared extensions directory.
+
+Next, to enable the extension you can add the following to your php.ini:
+
+    [PHP]
+    extension=phpsword.so
+
+And then restart PHP:
+
+`$ sudo apache2ctl restart`
+
+Finally, to access phpsword from PHP, do something like this:
+
+    if (!extension_loaded("phpsword")) {
+        header('Location: ' . $redirect_URL); 
+        exit;
+    }
+
+    $Sword = new phpsword($repository_path);
+
+    $My_modlist = $Sword->getModuleList();
