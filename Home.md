@@ -1,3 +1,19 @@
+# Compilation instructions for Linux
+
+**Native**: Run build.sh
+
+**Cross-compiled**: On MS-Windows, Linux, or MAC install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html). Change into the xulsword directory and run:
+
+`$ vagrant up precise32`
+
+or
+
+`$ vagrant up precise64`
+
+Builds will appear in the `/build-out` directory.
+
+-----
+
 # Compilation instructions for MS-Windows
 
 ## Build requirements
@@ -16,11 +32,10 @@ The following programs need to be in the command path:
   * Run `/build/build.pl`
   * Start the program by running `/build/run-xulsword-dev.pl` (which is created when you build xulsword). The development version of the program has a hidden button which displays useful debugging features when clicked. This invisible button is located JUST under the top menu bar at the FAR right of the xulsword window. Debugging buttons will appear in that same area when the invisible button is clicked.
 
-## Build Controls
-Build controls are in `/build/build_settings.txt`. Build the Development version, Portable version, Firefox extension, and Setup installer version by setting their values to "true". Install modules with your build by adding your repository path(s) and by adding SWORD module names to the `IncludeModules` line. Various user preferences can be set in `/build/build_prefs.txt` as well.
+-----
 
-## Security Module
-To help protect texts from tampering, a security module is provided. To use the security module, set `UseSecurityModule` to true and set the path of `KeyGenPath` to your key generator. 
+# Build Controls
+Build controls are in `/build/build_settings.txt`. Build the Development version, Portable version, Firefox extension, and Setup installer version by setting their values to "true". Install modules with your build by adding your repository path(s) and by adding SWORD module names to the `IncludeModules` line. Various user preferences can be set in `/build/build_prefs.txt` as well. To help protect texts from tampering, a security module is provided. To enable the security module, set `UseSecurityModule` to true and set the path of `KeyGenPath` to your key generator. 
 
 ----
 
@@ -45,7 +60,9 @@ A new user interface choice will appear in the Options -> Language menu of xulsw
 Translations may have associated audio readings of the text. These audio files can be packaged in zip files for easy installation into xulsword. After installation, audio icons will appear above the associated texts to play their audio recording. Audio files may be exported from xulsword with File -> Export Audio.
 
 ##Packaging an audio module
-An audio module is a zip archive with a directory structure containing ogg audio files like: `/audio/<audio-code>/<osis-bible-book-name>/001.ogg`
+An audio module is a zip archive with a directory structure containing ogg audio files like:
+
+`/audio/<audio-code>/<osis-bible-book-name>/001.ogg`
 
 The audio-code can be chosen three different ways:
 * Usually, it is simply the name of a SWORD Bible module (and module names are case sensitive, so make sure the directory name exactly matches the module name).
